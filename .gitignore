@@ -1,0 +1,25 @@
+# Segredos e configuração local
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Dados gerados em execução
+uso.json
+info.json
+*.log
+cloudflared
+
+# Artefatos grandes locais (não versionar)
+files/
+
+# IDE / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

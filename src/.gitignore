@@ -1,0 +1,19 @@
+# Segredos e configuração local
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Dados gerados em execução
+uso.json
+info.json
+*.log
+
+# IDE / SO
+.idea/
+.vscode/
+.DS_Store

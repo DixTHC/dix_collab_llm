@@ -1,0 +1,8 @@
+# Dependências do projeto Monitor Colab (ServerPulse)
+# Instale com:  pip install -r requirements.txt
+# (No Colab:  %pip install -r requirements.txt)
+
+fastapi>=0.110        # Servidor HTTP (api.py)
+uvicorn>=0.29         # ASGI server que executa o FastAPI
+psutil>=5.9           # Coleta de CPU/RAM/disco e inspeção de processos
+requests>=2.31        # Cliente HTTP (app.py, llm_restart.py)
