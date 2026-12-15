@@ -46,10 +46,11 @@ def escolher_tunel():
 
 
 class TunelCloudflare:
-    def __init__(self, porta=CONFIG.api_porta, chave=None, host=None):
+    def __init__(self, porta=CONFIG.api_porta, chave=None, host=None, log=None):
         self.porta = porta
         self.chave = chave
         self.host = host
+        self.log = log or CONFIG.cloudflared_log
         self.processo = None
         self.url = None
 
@@ -78,17 +79,17 @@ class TunelCloudflare:
     def iniciar(self, espera=45):
         self.instalar()
         comando, env = self._comando()
-        with open(LOG, "w") as log:  # log em arquivo: não trava por buffer cheio
+        with open(self.log, "w") as log:  # log em arquivo: não trava por buffer cheio
             self.processo = subprocess.Popen(comando, env=env, stdout=log, stderr=subprocess.STDOUT)
         limite = time.time() + espera
         while time.time() < limite and self.processo.poll() is None:
-            with open(LOG) as log:
+            with open(self.log) as log:
                 self.url = self._verificar(log.read())
             if self.url:
                 return self.url
             time.sleep(1)
         self.parar()
-        raise RuntimeError(f"Túnel não iniciou. Confira a chave e o log em {LOG}")
+        raise RuntimeError(f"Túnel não iniciou. Confira a chave e o log em {self.log}")
 
     def parar(self):
         if self.processo and self.processo.poll() is None:
